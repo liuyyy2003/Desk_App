@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>1030</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <property name="spacing">
+     <number>6</number>
+    </property>
+    <property name="leftMargin">
+     <number>6</number>
+    </property>
+    <property name="topMargin">
+     <number>6</number>
+    </property>
+    <property name="rightMargin">
+     <number>6</number>
+    </property>
+    <property name="bottomMargin">
+     <number>6</number>
+    </property>
+    <item>
+     <widget class="QTabWidget" name="mainTabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabMain">
+       <attribute name="title">
+        <string>主界面</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="5,3">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QWidget" name="leftPanel" native="true">
+          <layout class="QVBoxLayout" name="leftPanelLayout" stretch="5,2">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="ImageView" name="imageView">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>620</width>
+               <height>420</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>780</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>选择图片</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="annotationDetectGroupBox">
+             <property name="title">
+              <string>标注与检测</string>
+             </property>
+             <layout class="QVBoxLayout" name="annotationDetectLayout">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="imageOperationLayout">
+                <item>
+                 <widget class="QPushButton" name="zoomInBtn">
+                  <property name="text">
+                   <string>放大</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="zoomOutBtn">
+                  <property name="text">
+                   <string>缩小</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="resetViewBtn">
+                  <property name="text">
+                   <string>适应窗口</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="rotateLeftBtn">
+                  <property name="text">
+                   <string>左旋</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="rotateRightBtn">
+                  <property name="text">
+                   <string>右旋</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QListWidget" name="listWidget">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>100</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="detectBackendLayout">
+                <item>
+                 <widget class="QLabel" name="detectBackendLabel">
+                  <property name="text">
+                   <string>推理方式</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="detectBackendComboBox">
+                  <item>
+                   <property name="text">
+                    <string>Python加载模型(.pt)</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>C++加载量化ONNX(.onnx)</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="horizontalLayout">
+                <item>
+                 <widget class="QLineEdit" name="detectModelPathEdit">
+                  <property name="placeholderText">
+                   <string>选择检测模型，.pt 使用 Python，.onnx 使用 C++ ONNX Runtime</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="pushButton">
+                  <property name="minimumSize">
+                   <size>
+                    <width>82</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>选择模型</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="detectButtonLayout">
+                <item>
+                 <widget class="QPushButton" name="detectBtn">
+                  <property name="text">
+                   <string>目标检测</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="deleteBtn">
+                  <property name="text">
+                   <string>删除选中标注</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="rightPanel" native="true">
+          <layout class="QVBoxLayout" name="rightPanelLayout" stretch="1,0,0,5">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QGroupBox" name="categoryGroupBox">
+             <property name="title">
+              <string>类别管理</string>
+             </property>
+             <layout class="QVBoxLayout" name="categoryGroupLayout">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QListWidget" name="categoryListWidget">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>96</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>16777215</width>
+                  <height>130</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="categoryButtonLayout">
+                <item>
+                 <widget class="QPushButton" name="addCategoryBtn">
+                  <property name="text">
+                   <string>增加类别</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="deleteCategoryBtn">
+                  <property name="text">
+                   <string>删除类别</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="datasetSplitGroupBox">
+             <property name="title">
+              <string>数据集划分</string>
+             </property>
+             <layout class="QFormLayout" name="datasetSplitFormLayout">
+              <property name="fieldGrowthPolicy">
+               <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+              </property>
+              <item row="0" column="0">
+               <widget class="QLabel" name="trainRatioLabel">
+                <property name="text">
+                 <string>训练集比例</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QSpinBox" name="trainRatioSpinBox">
+                <property name="suffix">
+                 <string>%</string>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>99</number>
+                </property>
+                <property name="value">
+                 <number>80</number>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="valRatioLabel">
+                <property name="text">
+                 <string>验证集比例</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QSpinBox" name="valRatioSpinBox">
+                <property name="suffix">
+                 <string>%</string>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>99</number>
+                </property>
+                <property name="value">
+                 <number>20</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="data">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>32</height>
+              </size>
+             </property>
+             <property name="text">
+              <string>生成数据集</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="trainGroupBox">
+             <property name="title">
+              <string>训练参数</string>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_4" stretch="0,0,1">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <layout class="QFormLayout" name="trainParamFormLayout">
+                <property name="fieldGrowthPolicy">
+                 <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                </property>
+                <property name="labelAlignment">
+                 <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                </property>
+                <property name="horizontalSpacing">
+                 <number>8</number>
+                </property>
+                <property name="verticalSpacing">
+                 <number>6</number>
+                </property>
+                <item row="0" column="0">
+                 <widget class="QLabel" name="dataPathLabel">
+                  <property name="text">
+                   <string>数据集</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <layout class="QHBoxLayout" name="horizontalLayout_2">
+                  <item>
+                   <widget class="QLineEdit" name="dataPathEdit">
+                    <property name="placeholderText">
+                     <string>选择训练数据集，例如data.yaml</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="browseDataBtn">
+                    <property name="minimumSize">
+                     <size>
+                      <width>82</width>
+                      <height>0</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>选择</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="modelLabel">
+                  <property name="text">
+                   <string>模型</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QComboBox" name="modelComboBox">
+                  <item>
+                   <property name="text">
+                    <string>yolov8n.pt</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>yolov8s.pt</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>yolov8m.pt</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="epochsLabel">
+                  <property name="text">
+                   <string>训练轮数</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QSpinBox" name="epochsSpinBox">
+                  <property name="suffix">
+                   <string> epochs</string>
+                  </property>
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="value">
+                   <number>5</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0">
+                 <widget class="QLabel" name="imgszLabel">
+                  <property name="text">
+                   <string>图片尺寸</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <widget class="QSpinBox" name="imgszSpinBox">
+                  <property name="suffix">
+                   <string> px</string>
+                  </property>
+                  <property name="minimum">
+                   <number>32</number>
+                  </property>
+                  <property name="maximum">
+                   <number>2048</number>
+                  </property>
+                  <property name="singleStep">
+                   <number>32</number>
+                  </property>
+                  <property name="value">
+                   <number>640</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="0">
+                 <widget class="QLabel" name="batchLabel">
+                  <property name="text">
+                   <string>Batch</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="1">
+                 <widget class="QSpinBox" name="batchSpinBox">
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>256</number>
+                  </property>
+                  <property name="value">
+                   <number>16</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="0">
+                 <widget class="QLabel" name="projectLabel">
+                  <property name="text">
+                   <string>输出目录</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="1">
+                 <widget class="QLineEdit" name="projectEdit">
+                  <property name="text">
+                   <string>D:/Study/projects/VOC2007/runs/train</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="0">
+                 <widget class="QLabel" name="nameLabel">
+                  <property name="text">
+                   <string>实验名称</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="1">
+                 <widget class="QLineEdit" name="nameEdit">
+                  <property name="text">
+                   <string>exp1</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="7" column="1">
+                 <widget class="QPushButton" name="trainBtn">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>32</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>开始训练</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QGroupBox" name="metricGroupBox">
+                <property name="title">
+                 <string>训练损失曲线</string>
+                </property>
+                <layout class="QVBoxLayout" name="metricLayout">
+                 <item>
+                  <widget class="LossCurveWidget" name="lossCurveWidget" native="true">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>180</height>
+                    </size>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPlainTextEdit" name="plainTextEdit">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>240</height>
+                 </size>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabQuant">
+       <attribute name="title">
+        <string>模型量化</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="quantPageLayout">
+        <item>
+         <widget class="QGroupBox" name="quantModelGroupBox">
+          <property name="title">
+           <string>模型文件</string>
+          </property>
+          <layout class="QHBoxLayout" name="quantModelLayout">
+           <item>
+            <widget class="QLineEdit" name="quantModelPathEdit">
+             <property name="placeholderText">
+              <string>选择需要量化的模型，例如 best.pt</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="browseQuantModelBtn">
+             <property name="text">
+              <string>选择模型</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="quantDataGroupBox">
+          <property name="title">
+           <string>数据配置</string>
+          </property>
+          <layout class="QHBoxLayout" name="quantDataLayout">
+           <item>
+            <widget class="QLineEdit" name="quantDataPathEdit">
+             <property name="placeholderText">
+              <string>选择校准数据集</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="browseQuantDataBtn">
+             <property name="text">
+              <string>选择 data.yaml</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="quantParamGroupBox">
+          <property name="title">
+           <string>量化参数</string>
+          </property>
+          <layout class="QFormLayout" name="quantParamFormLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="quantFormatLabel">
+             <property name="text">
+              <string>量化途径</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="quantFormatComboBox">
+             <item>
+              <property name="text">
+               <string>onnxruntime</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="quantImgszLabel">
+             <property name="text">
+              <string>输入尺寸 imgsz</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QSpinBox" name="quantImgszSpinBox">
+             <property name="minimum">
+              <number>32</number>
+             </property>
+             <property name="maximum">
+              <number>2048</number>
+             </property>
+             <property name="singleStep">
+              <number>32</number>
+             </property>
+             <property name="value">
+              <number>640</number>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="quantBatchLabel">
+             <property name="text">
+              <string>Batch</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QSpinBox" name="quantBatchSpinBox">
+             <property name="minimum">
+              <number>1</number>
+             </property>
+             <property name="maximum">
+              <number>64</number>
+             </property>
+             <property name="value">
+              <number>1</number>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="quantDeviceLabel">
+             <property name="text">
+              <string>Device</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="quantDeviceEdit">
+             <property name="text">
+              <string>cpu</string>
+             </property>
+             <property name="placeholderText">
+              <string>cpu 或 0</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="startQuantBtn">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>36</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>开始量化</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="quantProgressBar">
+          <property name="value">
+           <number>0</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="quantLogEdit">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="placeholderText">
+           <string>这里显示模型量化过程日志</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ImageView</class>
+   <extends>QLabel</extends>
+   <header location="global">ImageView.h</header>
+  </customwidget>
+  <customwidget>
+   <class>LossCurveWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">LossCurveWidget.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
